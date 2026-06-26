@@ -52,9 +52,55 @@
   a:hover { text-decoration: underline; }
   .table-wrap { overflow-x: auto; border-radius: 10px; overflow-y: auto; max-height: 500px; border: 1px solid #ede9e3; }
   @media (max-width: 768px) { .kpi-grid { grid-template-columns: 1fr 1fr; } .charts-row { grid-template-columns: 1fr; } }
+  #gate { position:fixed; inset:0; background:#111; display:flex; align-items:center; justify-content:center; z-index:9999; }
+  #gate.hidden { display:none; }
+  .gate-box { background:#1c1c1c; border-radius:16px; padding:40px 48px; text-align:center; width:320px; }
+  .gate-box h2 { color:#fff; font-size:18px; font-weight:700; margin-bottom:6px; }
+  .gate-box p { color:#666; font-size:13px; margin-bottom:24px; }
+  .gate-box input { width:100%; padding:12px 16px; border-radius:8px; border:1px solid #333; background:#111; color:#fff; font-family:'Figtree',sans-serif; font-size:15px; outline:none; text-align:center; letter-spacing:2px; }
+  .gate-box input:focus { border-color:#555; }
+  .gate-box button { margin-top:12px; width:100%; padding:12px; border-radius:8px; background:#fff; color:#111; font-family:'Figtree',sans-serif; font-weight:700; font-size:14px; border:none; cursor:pointer; }
+  .gate-box button:hover { background:#e5e5e5; }
+  .gate-error { color:#ef4444; font-size:12px; margin-top:10px; min-height:16px; }
+  #report { display:none; }
+  #report.visible { display:block; }
 </style>
+<script>
+  (function() {
+    if (sessionStorage.getItem('auth') === 'ok') {
+      document.addEventListener('DOMContentLoaded', function() {
+        document.getElementById('gate').classList.add('hidden');
+        document.getElementById('report').classList.add('visible');
+      });
+    }
+  })();
+</script>
 </head>
 <body>
+
+<div id="gate">
+  <div class="gate-box">
+    <h2>TikTok Analysis</h2>
+    <p>#tymbark + #oki</p>
+    <input type="password" id="pwd" placeholder="hasło" autofocus onkeydown="if(event.key==='Enter')check()">
+    <button onclick="check()">Wejdź</button>
+    <div class="gate-error" id="err"></div>
+  </div>
+</div>
+<script>
+  function check() {
+    if (document.getElementById('pwd').value === 'digital2026') {
+      sessionStorage.setItem('auth', 'ok');
+      document.getElementById('gate').classList.add('hidden');
+      document.getElementById('report').classList.add('visible');
+    } else {
+      document.getElementById('err').textContent = 'Nieprawidłowe hasło';
+      document.getElementById('pwd').value = '';
+    }
+  }
+</script>
+
+<div id="report">
 <div class="header">
   <h1>TikTok Analysis: #tymbark + #oki</h1>
   <p>Wygenerowano: 26.06.2026 15:38 &nbsp;|&nbsp; Filmy zawierające oba hashtagi jednocześnie</p>
@@ -4474,5 +4520,6 @@ nie wiem jak się pisze</td>
   </div>
 
 </div>
+</div><!-- /report -->
 </body>
 </html>
