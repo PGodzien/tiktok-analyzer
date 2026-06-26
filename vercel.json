@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/", "destination": "/tiktok_report_2026-06-26.html" }
+  ]
+}
