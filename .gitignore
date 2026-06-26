@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+.env
+videos_cache.json
+comments_cache.json
+tiktok_scraper.log
+*.xlsx
+*.csv
